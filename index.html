@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Neisya Nur Qoyimah — Portfolio</title>
 
     <!-- Bootstrap 5.3 CSS -->
@@ -32,7 +32,7 @@
 
     <!-- Welcome Toast -->
     <div id="toastNotice">
-        <i class='bx bx-check-circle fs-5' style="color: #93c5fd;"></i>
+        <i class='bx bx-check-circle fs-5 flex-shrink-0' style="color: #93c5fd;"></i>
         <span data-i18n="toast.welcome">Welcome to Neisya Nur Qoyimah's Portfolio</span>
     </div>
 
@@ -65,12 +65,12 @@
                     <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
                 </ul>
 
-                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+                <div class="nav-actions d-flex align-items-center justify-content-between justify-content-lg-end gap-3 mt-3 mt-lg-0 pt-3 pt-lg-0">
                     <div class="lang-toggle">
                         <button type="button" id="btn-en" class="active" onclick="setLanguage('en')">EN</button>
                         <button type="button" id="btn-id" onclick="setLanguage('id')">ID</button>
                     </div>
-                    <a href="#contact" class="btn-editorial-red py-2 px-3 d-none d-xl-inline-flex" style="font-size: 0.84rem;">
+                    <a href="#contact" class="btn-editorial-red py-2 px-3 d-inline-flex d-lg-none d-xl-inline-flex nav-cta-btn" style="font-size: 0.84rem;">
                         <span data-i18n="nav.cta">Let's Talk</span> <i class='bx bx-right-arrow-alt'></i>
                     </a>
                 </div>
@@ -83,7 +83,7 @@
         <div class="hero-bg-grid"></div>
 
         <div class="container position-relative">
-            <div class="row align-items-center g-5">
+            <div class="row align-items-center g-4 g-lg-5">
                 <div class="col-lg-7" data-reveal="left">
                     <h1 class="hero-headline" data-i18n="hero.headline">
                         Hi, I'm Neisya<br>
@@ -99,7 +99,7 @@
                         with technical expertise in HTML, CSS, JavaScript, React.js, PHP, Python, and AI/Computer Vision to build functional, engaging, and user-centered digital products.
                     </p>
 
-                    <div class="d-flex flex-wrap gap-3">
+                    <div class="hero-cta-group d-flex flex-wrap gap-3">
                         <a href="#" class="btn-editorial-primary open-cv-trigger">
                             <i class='bx bx-file'></i> <span data-i18n="hero.cv">View My CV</span>
                         </a>
@@ -176,10 +176,10 @@
                 </p>
             </div>
 
-            <div class="row g-4 align-items-stretch">
+            <div class="row g-3 g-md-4 align-items-stretch">
                 <div class="col-lg-7" data-reveal="up">
                     <div class="about-story-box">
-                        <h3 class="mb-3" style="font-size: 1.45rem;" data-i18n="about.heading">
+                        <h3 class="mb-3 about-sub-heading" data-i18n="about.heading">
                             Background &amp; Professional Profile
                         </h3>
                         <p class="mb-3" data-i18n="about.p1">
@@ -203,8 +203,8 @@
                 </div>
 
                 <div class="col-lg-5" data-reveal="up" data-delay="120">
-                    <div class="row g-3 h-100">
-                        <div class="col-sm-6">
+                    <div class="row g-2 g-sm-3 h-100">
+                        <div class="col-6">
                             <div class="metric-card dark-blue">
                                 <div class="metric-val">
                                     <span class="stat-counter" data-target="27">0</span><span class="accent-plus">+</span>
@@ -212,7 +212,7 @@
                                 <p class="metric-label" data-i18n="stat.projects">Projects Completed</p>
                             </div>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-6">
                             <div class="metric-card">
                                 <div class="metric-val">
                                     <span class="stat-counter" data-target="21">0</span><span class="accent-plus">+</span>
@@ -220,7 +220,7 @@
                                 <p class="metric-label" data-i18n="stat.tools">Tools &amp; Technologies</p>
                             </div>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-6">
                             <div class="metric-card">
                                 <div class="metric-val">
                                     <span class="stat-counter" data-target="14">0</span><span class="accent-plus">+</span>
@@ -228,14 +228,14 @@
                                 <p class="metric-label" data-i18n="stat.roles">Roles &amp; Organizations</p>
                             </div>
                         </div>
-                        <div class="col-sm-6">
-                            <div class="metric-card d-flex flex-column justify-content-between" style="background: var(--red-tint); border-color: var(--red-border);">
+                        <div class="col-6">
+                            <div class="metric-card metric-cta-card d-flex flex-column justify-content-between">
                                 <div>
-                                    <h5 class="mb-1" style="font-size: 1rem;" data-i18n="stat.openTitle">Open for Projects</h5>
-                                    <p class="small mb-3" style="color: var(--text-secondary);" data-i18n="stat.openDesc">Design, UI/UX &amp; web collaborations.</p>
+                                    <h5 class="mb-1 metric-cta-title" data-i18n="stat.openTitle">Open for Projects</h5>
+                                    <p class="small mb-3 metric-cta-desc" data-i18n="stat.openDesc">Design, UI/UX &amp; web collaborations.</p>
                                 </div>
                                 <div>
-                                    <a href="#contact" class="btn-editorial-red py-2 px-3" style="font-size: 0.82rem;">
+                                    <a href="#contact" class="btn-editorial-red metric-hire-btn">
                                         <span data-i18n="stat.hire">Hire Me</span> <i class='bx bx-right-arrow-alt'></i>
                                     </a>
                                 </div>
@@ -259,7 +259,7 @@
                 </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-3 g-md-4">
                 <div class="col-lg-4 col-md-6" data-reveal="up">
                     <div class="edu-card">
                         <div class="edu-card-top">
@@ -324,7 +324,7 @@
                 </p>
             </div>
 
-            <!-- Filter Tabs -->
+            <!-- Filter Tabs (Swipeable on Mobile) -->
             <div class="editorial-filters" data-reveal="up">
                 <button type="button" class="filter-tab exp-filter-btn active" data-filter="all" data-i18n="exp.f.all">All (14)</button>
                 <button type="button" class="filter-tab exp-filter-btn" data-filter="internship" data-i18n="exp.f.internship">Internship</button>
@@ -334,10 +334,10 @@
                 <button type="button" class="filter-tab exp-filter-btn" data-filter="volunteer" data-i18n="exp.f.volunteer">Volunteer</button>
             </div>
 
-            <div class="row g-4" data-reveal="up">
+            <div class="row g-3 g-md-4" data-reveal="up">
                 <!-- TOP 3 VISIBLE BY DEFAULT -->
 
-                <!-- 1: Praktik Lapangan Persekolahan (PLP) — Placed Before Riset Dosen -->
+                <!-- 1: Praktik Lapangan Persekolahan (PLP) -->
                 <div class="col-lg-4 col-md-6 exp-item" data-category="academic">
                     <div class="exp-card">
                         <div class="exp-top">
@@ -345,7 +345,7 @@
                                 <div class="exp-logo">
                                     <img src="img/utm.jpg" alt="PLP SMPN 2 Kamal" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.1.tag">Teaching Practice</span>
                                     <span class="exp-date-txt" data-i18n="exp.1.date">15 Nov – 2 Dec 2026</span>
                                 </div>
@@ -360,7 +360,7 @@
                     </div>
                 </div>
 
-                <!-- 2: Undergraduate Research Assistant (Riset Dosen) -->
+                <!-- 2: Undergraduate Research Assistant -->
                 <div class="col-lg-4 col-md-6 exp-item" data-category="academic">
                     <div class="exp-card">
                         <div class="exp-top">
@@ -368,7 +368,7 @@
                                 <div class="exp-logo">
                                     <img src="img/utm.jpg" alt="Universitas Trunojoyo Madura" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.2.tag">Research Assistant</span>
                                     <span class="exp-date-txt" data-i18n="exp.2.date">1 Aug – 2 Dec 2026</span>
                                 </div>
@@ -391,7 +391,7 @@
                                 <div class="exp-logo">
                                     <img src="img/utm.jpg" alt="UTM Logo" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.3.tag">Practicum Assistant</span>
                                     <span class="exp-date-txt" data-i18n="exp.3.date">27 Aug – 1 Dec 2026</span>
                                 </div>
@@ -416,7 +416,7 @@
                                 <div class="exp-logo">
                                     <img src="img/logo lppm.png" alt="LPPM UTM" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.4.tag">Internship</span>
                                     <span class="exp-date-txt" data-i18n="exp.4.date">9 Feb 2026 – 31 Juli 2026</span>
                                 </div>
@@ -444,7 +444,7 @@
                                 <div class="exp-logo">
                                     <img src="img/utm.jpg" alt="UTM Logo" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.5.tag">Practicum Assistant</span>
                                     <span class="exp-date-txt" data-i18n="exp.5.date">9 Feb – 24 Jul 2026</span>
                                 </div>
@@ -471,7 +471,7 @@
                                 <div class="exp-logo">
                                     <img src="img/ikamasda.png" alt="IKAMASDA UTM" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.6.tag">Leadership</span>
                                     <span class="exp-date-txt">2024 – 2025</span>
                                 </div>
@@ -498,7 +498,7 @@
                                 <div class="exp-logo">
                                     <img src="img/visi5.png" alt="Wahana Visi" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.7.tag">Volunteer</span>
                                     <span class="exp-date-txt" data-i18n="exp.7.date">27 Sep 2025</span>
                                 </div>
@@ -525,7 +525,7 @@
                                 <div class="exp-logo">
                                     <img src="img/yri.png" alt="Youth Ranger" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.8.tag">Organization</span>
                                     <span class="exp-date-txt">2024 – 2025</span>
                                 </div>
@@ -552,7 +552,7 @@
                                 <div class="exp-logo">
                                     <img src="img/ikamasda.png" alt="IKAMASDA" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.9.tag">Volunteer</span>
                                     <span class="exp-date-txt" data-i18n="exp.9.date">Dec 2024</span>
                                 </div>
@@ -579,7 +579,7 @@
                                 <div class="exp-logo">
                                     <img src="img/ikamasda.png" alt="IKAMASDA" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.10.tag">Organization</span>
                                     <span class="exp-date-txt">2023 – 2024</span>
                                 </div>
@@ -606,7 +606,7 @@
                                 <div class="exp-logo">
                                     <img src="img/print2.png" alt="Printing Warna-Warni" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.11.tag">Freelance</span>
                                     <span class="exp-date-txt" data-i18n="exp.11.date">Aug 2022 – Mar 2023</span>
                                 </div>
@@ -628,7 +628,7 @@
                                 <div class="exp-logo">
                                     <img src="img/print.png" alt="Printing Dewarna" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag is-red" data-i18n="exp.12.tag">Freelance</span>
                                     <span class="exp-date-txt" data-i18n="exp.12.date">Aug 2022 – Feb 2023</span>
                                 </div>
@@ -650,7 +650,7 @@
                                 <div class="exp-logo">
                                     <img src="img/jatim.png" alt="Jatim" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.13.tag">Training</span>
                                     <span class="exp-date-txt" data-i18n="exp.13.date">Jun – Jul 2022</span>
                                 </div>
@@ -677,7 +677,7 @@
                                 <div class="exp-logo">
                                     <img src="img/majafmmjk.png" alt="Maja FM" loading="lazy" decoding="async">
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <span class="exp-tag" data-i18n="exp.14.tag">Internship</span>
                                     <span class="exp-date-txt" data-i18n="exp.14.date">Feb – May 2022</span>
                                 </div>
@@ -696,7 +696,7 @@
             </div>
 
             <!-- Progressive Expand Button -->
-            <div class="text-center mt-5">
+            <div class="text-center mt-4 mt-md-5">
                 <button type="button" class="btn-expand-bar" id="toggleExpBtn">
                     <span class="expand-label">View All Experiences</span>
                     <span class="expand-count">+11 More</span>
@@ -718,7 +718,7 @@
                 </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-3 g-md-4">
                 <div class="col-lg-7" data-reveal="up">
                     <div class="skills-board">
                         <div class="skills-board-head">
@@ -807,7 +807,7 @@
                 </p>
             </div>
 
-            <!-- Filter Tabs -->
+            <!-- Filter Tabs (Swipeable on Mobile) -->
             <div class="editorial-filters" data-reveal="up">
                 <button type="button" class="filter-tab port-filter-btn active" data-filter="all" data-i18n="port.f.all">All (27)</button>
                 <button type="button" class="filter-tab port-filter-btn" data-filter="web" data-i18n="port.f.web">Web &amp; Mobile App</button>
@@ -817,7 +817,7 @@
                 <button type="button" class="filter-tab port-filter-btn" data-filter="animasi" data-i18n="port.f.animasi">2D &amp; 3D Animation</button>
             </div>
 
-            <div class="row g-4" data-reveal="up">
+            <div class="row g-3 g-md-4" data-reveal="up">
                 <!-- 6 HIGHLIGHTED WORKS (VISIBLE INITIALLY) -->
 
                 <!-- 1. Jejak Bangkalan Adventure -->
@@ -837,7 +837,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.1.title">Jejak Bangkalan Adventure – Educational Web Game</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -861,7 +861,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.2.title">Jejak Bangkalan Heritage – Virtual Heritage Platform</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -883,7 +883,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.3.title">AWAS 2.0 – Driver Drowsiness Detection System</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -905,7 +905,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.4.title">School Calendar Design 2027 – SMK Ma'arif NU Prambon</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -927,7 +927,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.5.title">Junior High School (SMP) Calendar Design 2027</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -949,7 +949,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.6.title">Coffee Ordering Application UI/UX Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -973,7 +973,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.7.title">Web-Based Digital Library Information System</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -995,7 +995,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.8.title">Code Breaker – Educational Coding Puzzle Game</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1018,7 +1018,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.9.title">School Calendar Design 2026</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1040,7 +1040,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.10.title">Ratoe Madura Beverage Packaging Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1062,7 +1062,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.11.title">3D Animation Project</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1085,7 +1085,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.12.title">GARUDA – Public Universities Info App</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1107,7 +1107,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.13.title">Personal Portfolio Website</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1130,7 +1130,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.14.title">Instagram Feed Design System</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1152,7 +1152,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.15.title">Instagram Carousel Feed — Promo Series</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1174,7 +1174,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.16.title">Instagram Carousel Feed — Brand Edition</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1196,7 +1196,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.17.title">Instagram Carousel Feed — Campaign</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1218,7 +1218,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.18.title">Book Cover Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1240,7 +1240,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.19.title">Infographic Poster Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1262,7 +1262,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.20.title">Pamphlet Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1285,7 +1285,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.21.title">Wedding Invitation Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1307,7 +1307,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.22.title">Banner Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1329,7 +1329,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.23.title">Uaw Pancakes Packaging Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1351,7 +1351,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.24.title">Chili Sauce Logo &amp; Packaging Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1373,7 +1373,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.25.title">Chocolate Packaging Design</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1395,7 +1395,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.26.title">Event Opening Motion Graphic Video</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1417,7 +1417,7 @@
                         </div>
                         <div class="work-info">
                             <h4 data-i18n="p.27.title">3D Campus Building &amp; Scene Modeling</h4>
-                            <span class="work-arrow" onclick="this.closest('.work-card').querySelector('.portfolio-trigger').click()">
+                            <span class="work-arrow" role="button" aria-label="Open project details">
                                 <i class='bx bx-right-arrow-alt fs-5'></i>
                             </span>
                         </div>
@@ -1426,7 +1426,7 @@
             </div>
 
             <!-- Progressive Expand Button -->
-            <div class="text-center mt-5">
+            <div class="text-center mt-4 mt-md-5">
                 <button type="button" class="btn-expand-bar" id="togglePortBtn">
                     <span class="expand-label">Explore All Projects</span>
                     <span class="expand-count">+21 Projects</span>
@@ -1453,10 +1453,10 @@
                 <div class="vault-accent-strip"></div>
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
-                        <h3 class="mb-2" style="font-size: clamp(1.45rem, 2.5vw, 2rem);" data-i18n="cert.vaultTitle">
+                        <h3 class="mb-2 vault-heading" data-i18n="cert.vaultTitle">
                             National Competition, Competency, Training &amp; Organization Certificates
                         </h3>
-                        <p class="mb-0" style="font-size: 0.93rem;" data-i18n="cert.vaultDesc">
+                        <p class="mb-0 vault-desc" data-i18n="cert.vaultDesc">
                             NESCO 3 Silver Medalist for the project &ldquo;AWAS: Inovasi Sistem Deteksi Kantuk Berbasis Computer Vision sebagai Solusi Keselamatan Berkendara di Era Digital Indonesia&rdquo; (Universitas Udayana, Bali), Multimedia Competency Certification, East Java
                             Provincial Logo &amp; Packaging Training, 3D Interior Competency, Broadcast Internship, Poster Competitions, and Campus Organization Participation.
                         </p>
@@ -1494,7 +1494,7 @@
             <!-- Smooth Expandable Drawer (Hidden Initially) -->
             <div class="expand-drawer" id="certExpandWrap">
                 <div class="expand-drawer-inner">
-                    <div class="row g-4">
+                    <div class="row g-3 g-md-4">
                         <!-- Cert 1: NESCO 3 Silver Medalist -->
                         <div class="col-lg-4 col-md-6">
                             <div class="cert-card" onclick="openCertModal(this)">
@@ -1628,32 +1628,32 @@
                                 </p>
 
                                 <div class="contact-row-item">
-                                    <i class='bx bx-phone'></i>
-                                    <div>
+                                    <i class='bx bx-phone flex-shrink-0'></i>
+                                    <div class="min-w-0">
                                         <small data-i18n="contact.phone">Phone / WhatsApp</small>
                                         <a href="https://wa.me/6285748354268" target="_blank" rel="noopener">+62 857-4835-4268</a>
                                     </div>
                                 </div>
 
                                 <div class="contact-row-item">
-                                    <i class='bx bx-envelope'></i>
-                                    <div>
+                                    <i class='bx bx-envelope flex-shrink-0'></i>
+                                    <div class="min-w-0">
                                         <small>Email</small>
                                         <a href="mailto:nesya271205@gmail.com">nesya271205@gmail.com</a>
                                     </div>
                                 </div>
 
                                 <div class="contact-row-item">
-                                    <i class='bx bxl-instagram'></i>
-                                    <div>
+                                    <i class='bx bxl-instagram flex-shrink-0'></i>
+                                    <div class="min-w-0">
                                         <small>Instagram</small>
                                         <a href="https://www.instagram.com/nsyanq__/" target="_blank" rel="noopener">@nsyanq__</a>
                                     </div>
                                 </div>
 
                                 <div class="contact-row-item">
-                                    <i class='bx bxl-linkedin'></i>
-                                    <div>
+                                    <i class='bx bxl-linkedin flex-shrink-0'></i>
+                                    <div class="min-w-0">
                                         <small>LinkedIn</small>
                                         <a href="https://www.linkedin.com/in/neisya-nur-qoyimah-b9a3a0296/" target="_blank" rel="noopener">
                                             Neisya Nur Qoyimah
@@ -1662,8 +1662,8 @@
                                 </div>
 
                                 <div class="contact-row-item">
-                                    <i class='bx bxl-github'></i>
-                                    <div>
+                                    <i class='bx bxl-github flex-shrink-0'></i>
+                                    <div class="min-w-0">
                                         <small>GitHub</small>
                                         <a href="https://github.com/neisyanq" target="_blank" rel="noopener">github.com/neisyanq</a>
                                     </div>
@@ -1671,7 +1671,7 @@
                             </div>
 
                             <div class="mt-4 pt-3 border-top border-light border-opacity-25">
-                                <a href="#" class="btn-editorial-red open-cv-trigger">
+                                <a href="#" class="btn-editorial-red contact-cv-btn open-cv-trigger">
                                     <i class='bx bx-file'></i> <span data-i18n="contact.cvBtn">Download / Preview CV</span>
                                 </a>
                             </div>
@@ -1719,7 +1719,7 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
         <div class="container">
-            <div class="row align-items-center g-3">
+            <div class="row align-items-center g-4 g-lg-3">
                 <div class="col-lg-4 text-center text-lg-start">
                     <a href="#home" class="brand-mark text-white" style="color: #ffffff !important;">
                         Neisya<span class="brand-square"></span>
@@ -1736,11 +1736,11 @@
                         <a href="#certificates" data-i18n="nav.achievements">Achievements</a>
                     </div>
                 </div>
-                <div class="col-lg-3 text-center text-lg-end">
-                    <a href="https://www.instagram.com/nsyanq__/" target="_blank" rel="noopener" class="text-white fs-5 me-3"><i class='bx bxl-instagram'></i></a>
-                    <a href="https://www.linkedin.com/in/neisya-nur-qoyimah-b9a3a0296/" target="_blank" rel="noopener" class="text-white fs-5 me-3"><i class='bx bxl-linkedin'></i></a>
-                    <a href="https://github.com/neisyanq" target="_blank" rel="noopener" class="text-white fs-5 me-3"><i class='bx bxl-github'></i></a>
-                    <a href="mailto:nesya271205@gmail.com" class="text-white fs-5"><i class='bx bx-envelope'></i></a>
+                <div class="col-lg-3 text-center text-lg-end footer-socials">
+                    <a href="https://www.instagram.com/nsyanq__/" target="_blank" rel="noopener" class="text-white fs-5" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+                    <a href="https://www.linkedin.com/in/neisya-nur-qoyimah-b9a3a0296/" target="_blank" rel="noopener" class="text-white fs-5" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                    <a href="https://github.com/neisyanq" target="_blank" rel="noopener" class="text-white fs-5" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                    <a href="mailto:nesya271205@gmail.com" class="text-white fs-5" aria-label="Email"><i class='bx bx-envelope'></i></a>
                 </div>
             </div>
             <div class="footer-copy text-center" data-i18n="footer.copy">
@@ -1765,7 +1765,7 @@
             </div>
             <h3 class="mb-2">Curriculum Vitae</h3>
             <p class="mb-4" style="font-size: 0.92rem;" data-i18n="modal.cvDesc">Download the PDF directly or preview it inside this window.</p>
-            <div class="d-flex flex-wrap justify-content-center gap-3">
+            <div class="d-flex flex-wrap justify-content-center gap-3 cv-modal-actions">
                 <a href="cv/CV-Neisya Nur Qoyimah.pdf" class="btn-editorial-primary" download>
                     <i class='bx bx-download'></i> <span data-i18n="modal.cvDownload">Download PDF</span>
                 </a>
@@ -1780,10 +1780,15 @@
     <div class="custom-modal" id="pdfViewerModal">
         <div class="modal-panel pdf-modal-panel">
             <div class="pdf-modal-top">
-                <h5><i class='bx bxs-file-pdf me-2'></i><span data-i18n="modal.pdfTitle">CV Preview — Neisya Nur Qoyimah</span></h5>
-                <button type="button" class="btn-close btn-close-white" id="closePdfModal" aria-label="Close"></button>
+                <h5 class="text-truncate pe-2"><i class='bx bxs-file-pdf me-2'></i><span data-i18n="modal.pdfTitle">CV Preview — Neisya Nur Qoyimah</span></h5>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <a href="cv/CV-Neisya Nur Qoyimah.pdf" target="_blank" rel="noopener" class="pdf-open-direct" title="Open PDF in new tab">
+                        <i class='bx bx-link-external'></i> <span class="d-none d-sm-inline">Open Tab</span>
+                    </a>
+                    <button type="button" class="btn-close btn-close-white" id="closePdfModal" aria-label="Close"></button>
+                </div>
             </div>
-            <div class="flex-grow-1 w-100 bg-secondary">
+            <div class="flex-grow-1 w-100 bg-secondary position-relative">
                 <iframe id="pdfFrame" src="" width="100%" height="100%" style="border: none;"></iframe>
             </div>
         </div>
@@ -1812,7 +1817,7 @@
                     <div class="overview-label" data-i18n="modal.overview">Project Overview</div>
                     <p id="popupDesc">Project description.</p>
 
-                    <div class="mt-auto pt-2 d-flex flex-wrap gap-2">
+                    <div class="mt-auto pt-2 d-flex flex-wrap gap-2 project-modal-btns">
                         <a href="#" target="_blank" rel="noopener" class="btn-editorial-red d-none" id="modalLiveLink">
                             <i class='bx bx-globe'></i> <span data-i18n="modal.liveBtn">Visit Live Website</span>
                         </a>
@@ -1827,7 +1832,7 @@
 
     <!-- 4. Lightbox Modal (Certificates & Experience Photos) -->
     <div class="custom-modal" id="simpleImageModal">
-        <button type="button" class="modal-x-btn" id="closeSimpleModal" style="position: fixed; top: 20px; right: 22px;" aria-label="Close">&times;</button>
+        <button type="button" class="modal-x-btn lightbox-close-btn" id="closeSimpleModal" aria-label="Close">&times;</button>
 
         <button type="button" class="lightbox-nav prev" id="lightboxPrev" onclick="changeCertSlide(-1)" aria-label="Previous image">
             <i class='bx bx-chevron-left'></i>
