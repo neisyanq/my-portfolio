@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NEISYA EDITORIAL PORTFOLIO — FIXED & ERROR-PROOF JAVASCRIPT
+   NEISYA EDITORIAL PORTFOLIO — RESPONSIVE, TOUCH-FRIENDLY & ERROR-PROOF JS
    ========================================================================== */
 
 /* ==================== GLOBAL STATE ==================== */
@@ -18,9 +18,55 @@ function escapeAttr(str) {
         .replace(/>/g, '&gt;');
 }
 
+/* ==================== HELPER: ACTIVE LANGUAGE ==================== */
+function getCurrentLanguage() {
+    var cookies = document.cookie.split(';');
+    for (var i = 0; i < cookies.length; i++) {
+        var c = cookies[i].trim();
+        if (c.indexOf('googtrans=') === 0) {
+            if (c.indexOf('/id') !== -1) return 'id';
+            break;
+        }
+    }
+    return 'en';
+}
+
+/* ==================== HELPER: TOUCH SWIPE DETECTOR ==================== */
+function attachHorizontalSwipe(element, onSwipeLeft, onSwipeRight) {
+    if (!element) return;
+
+    var touchStartX = 0;
+    var touchStartY = 0;
+    var isTracking = false;
+
+    element.addEventListener('touchstart', function(e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isTracking = true;
+    }, { passive: true });
+
+    element.addEventListener('touchend', function(e) {
+        if (!isTracking || !e.changedTouches || !e.changedTouches.length) return;
+        isTracking = false;
+
+        var diffX = e.changedTouches[0].clientX - touchStartX;
+        var diffY = e.changedTouches[0].clientY - touchStartY;
+
+        // Pastikan benar-benar swipe horizontal, bukan scroll vertikal
+        if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+            if (diffX < 0 && typeof onSwipeLeft === 'function') {
+                onSwipeLeft();
+            } else if (diffX > 0 && typeof onSwipeRight === 'function') {
+                onSwipeRight();
+            }
+        }
+    }, { passive: true });
+}
+
 /* ==================== GLOBAL FUNCTIONS (UNTUK INLINE ONCLICK) ==================== */
 
-// 1. Ganti Bahasa (Google Translate)
+// 1. Ganti Bahasa (Google Translate Cookie)
 window.setLanguage = function(lang) {
     try {
         document.cookie = 'googtrans=/auto/' + lang + '; path=/';
@@ -71,6 +117,7 @@ window.showProjectSlide = function(index) {
 };
 
 window.changeProjectSlide = function(step) {
+    if (projectSlideTotal <= 1) return;
     window.showProjectSlide(projectSlideIdx + step);
 };
 
@@ -79,11 +126,17 @@ window.openPdfViewer = function(pdfUrl) {
     var cvModal = document.getElementById('cvModal');
     var pdfModal = document.getElementById('pdfViewerModal');
     var pdfFrame = document.getElementById('pdfFrame');
+    var directLink = pdfModal ? pdfModal.querySelector('.pdf-open-direct') : null;
 
     if (cvModal) cvModal.classList.remove('open');
 
+    if (directLink && pdfUrl) {
+        directLink.setAttribute('href', pdfUrl);
+    }
+
     if (pdfModal && pdfFrame) {
         pdfFrame.src = pdfUrl;
+        pdfModal.scrollTop = 0;
         pdfModal.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
@@ -108,7 +161,7 @@ function updateLightboxDisplay() {
     setTimeout(function() {
         imgEl.src = lightboxImages[lightboxIdx];
         imgEl.style.opacity = '1';
-    }, 130);
+    }, 120);
 
     if (pageNum) {
         if (lightboxImages.length > 1) {
@@ -138,6 +191,7 @@ window.openImageModal = function(el) {
 
     imgEl.src = el.src;
     imgEl.style.opacity = '1';
+    modal.scrollTop = 0;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
 };
@@ -165,6 +219,7 @@ window.openCertModal = function(cardEl) {
         if (nextBtn) nextBtn.style.display = lightboxImages.length > 1 ? 'flex' : 'none';
 
         updateLightboxDisplay();
+        modal.scrollTop = 0;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
     } else {
@@ -256,7 +311,7 @@ function initMotionReveal() {
         entries.forEach(function(entry) {
             if (entry.isIntersecting) {
                 var delay = entry.target.getAttribute('data-delay');
-                if (delay) {
+                if (delay && window.innerWidth >= 768) {
                     entry.target.style.transitionDelay = delay + 'ms';
                 }
                 entry.target.classList.add('is-visible');
@@ -265,15 +320,15 @@ function initMotionReveal() {
         });
     }, {
         threshold: 0.01,
-        rootMargin: '0px 0px -20px 0px'
+        rootMargin: '0px 0px -15px 0px'
     });
 
     revealEls.forEach(function(el) {
         observer.observe(el);
     });
 
-    // Pengaman: pastikan elemen yang sudah terlewat saat scroll cepat tetap muncul
-    window.addEventListener('scroll', function() {
+    // Pengaman: pastikan elemen yang terlewat saat scroll cepat di HP/laptop tetap muncul
+    function revealPassedElements() {
         var vh = window.innerHeight || document.documentElement.clientHeight;
         revealEls.forEach(function(el) {
             if (!el.classList.contains('is-visible')) {
@@ -283,17 +338,27 @@ function initMotionReveal() {
                 }
             }
         });
-    }, { passive: true });
+    }
+
+    window.addEventListener('scroll', revealPassedElements, { passive: true });
+    window.addEventListener('resize', revealPassedElements, { passive: true });
 }
 
-/* ==================== 3. SCROLL PROGRESS, STICKY NAV & SCROLLSPY ==================== */
+/* ==================== 3. SCROLL PROGRESS, STICKY NAV & MOBILE MENU ==================== */
 function initScrollAndNav() {
     var progressBar = document.getElementById('scrollProgress') || document.querySelector('.scroll-progress-bar');
     var navbar = document.getElementById('mainNav') || document.querySelector('.site-nav');
     var backToTop = document.getElementById('backToTop');
     var sections = document.querySelectorAll('section[id]');
     var navLinks = document.querySelectorAll('.site-nav .nav-link, .navbar-custom .nav-link');
+    var navCtaBtn = document.querySelector('.nav-cta-btn');
     var navCollapse = document.getElementById('navMenu') || document.getElementById('mainNavbar');
+
+    function closeMobileNav() {
+        if (navCollapse && navCollapse.classList.contains('show') && typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+            bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+        }
+    }
 
     function onScroll() {
         var y = window.scrollY || window.pageYOffset || 0;
@@ -314,9 +379,10 @@ function initScrollAndNav() {
             backToTop.classList.toggle('show', y > 320);
         }
 
+        var offsetTrigger = window.innerWidth < 992 ? 115 : 140;
         var activeId = '';
         sections.forEach(function(sec) {
-            var top = sec.offsetTop - 140;
+            var top = sec.offsetTop - offsetTrigger;
             var bottom = top + sec.offsetHeight;
             if (y >= top && y < bottom) {
                 activeId = sec.getAttribute('id');
@@ -330,6 +396,7 @@ function initScrollAndNav() {
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
 
     if (backToTop) {
@@ -338,15 +405,22 @@ function initScrollAndNav() {
         });
     }
 
-    if (navCollapse) {
-        navLinks.forEach(function(link) {
-            link.addEventListener('click', function() {
-                if (navCollapse.classList.contains('show') && typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
-                    bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
-                }
-            });
-        });
+    navLinks.forEach(function(link) {
+        link.addEventListener('click', closeMobileNav);
+    });
+
+    if (navCtaBtn) {
+        navCtaBtn.addEventListener('click', closeMobileNav);
     }
+
+    // Tutup menu mobile otomatis jika mengetuk area luar navbar
+    document.addEventListener('click', function(e) {
+        if (navbar && navCollapse && navCollapse.classList.contains('show')) {
+            if (!navbar.contains(e.target)) {
+                closeMobileNav();
+            }
+        }
+    });
 }
 
 /* ==================== 4. TYPED.JS HERO ==================== */
@@ -404,7 +478,7 @@ function initCounters() {
                 obs.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.2 });
 
     counters.forEach(function(c) {
         observer.observe(c);
@@ -420,6 +494,7 @@ function initExperienceSystem() {
 
     var isExpanded = false;
     var currentFilter = 'all';
+    var isId = getCurrentLanguage() === 'id';
 
     function renderExperience() {
         var hiddenExtraCount = 0;
@@ -460,10 +535,18 @@ function initExperienceSystem() {
                 var labelEl = toggleBtn.querySelector('.expand-label');
                 var countEl = toggleBtn.querySelector('.expand-count');
                 if (labelEl) {
-                    labelEl.textContent = isExpanded ? 'Tampilkan Lebih Ringkas' : 'Lihat Semua Pengalaman';
+                    if (isId) {
+                        labelEl.textContent = isExpanded ? 'Tampilkan Lebih Ringkas' : 'Lihat Semua Pengalaman';
+                    } else {
+                        labelEl.textContent = isExpanded ? 'Show Fewer Experiences' : 'View All Experiences';
+                    }
                 }
                 if (countEl) {
-                    countEl.textContent = isExpanded ? items.length + ' Ditampilkan' : '+' + hiddenExtraCount + ' Lainnya';
+                    if (isId) {
+                        countEl.textContent = isExpanded ? items.length + ' Ditampilkan' : '+' + hiddenExtraCount + ' Lainnya';
+                    } else {
+                        countEl.textContent = isExpanded ? items.length + ' Shown' : '+' + hiddenExtraCount + ' More';
+                    }
                 }
             }
         }
@@ -475,6 +558,11 @@ function initExperienceSystem() {
             btn.classList.add('active');
             currentFilter = btn.getAttribute('data-filter') || 'all';
             renderExperience();
+
+            // Geser tab aktif ke tengah secara halus pada tampilan mobile
+            if (window.innerWidth < 768 && typeof btn.scrollIntoView === 'function') {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
         });
     });
 
@@ -541,6 +629,7 @@ function initPortfolioSystem() {
 
     var isExpanded = false;
     var currentFilter = 'all';
+    var isId = getCurrentLanguage() === 'id';
 
     function renderPortfolio() {
         var hiddenExtraCount = 0;
@@ -581,10 +670,18 @@ function initPortfolioSystem() {
                 var labelEl = toggleBtn.querySelector('.expand-label');
                 var countEl = toggleBtn.querySelector('.expand-count');
                 if (labelEl) {
-                    labelEl.textContent = isExpanded ? 'Tampilkan Karya Pilihan Saja' : 'Eksplorasi Semua Proyek';
+                    if (isId) {
+                        labelEl.textContent = isExpanded ? 'Tampilkan Karya Pilihan Saja' : 'Eksplorasi Semua Proyek';
+                    } else {
+                        labelEl.textContent = isExpanded ? 'Show Highlighted Works Only' : 'Explore All Projects';
+                    }
                 }
                 if (countEl) {
-                    countEl.textContent = isExpanded ? items.length + ' Proyek' : '+' + hiddenExtraCount + ' Proyek';
+                    if (isId) {
+                        countEl.textContent = isExpanded ? items.length + ' Proyek' : '+' + hiddenExtraCount + ' Proyek';
+                    } else {
+                        countEl.textContent = isExpanded ? items.length + ' Projects' : '+' + hiddenExtraCount + ' Projects';
+                    }
                 }
             }
         }
@@ -596,6 +693,10 @@ function initPortfolioSystem() {
             btn.classList.add('active');
             currentFilter = btn.getAttribute('data-filter') || 'all';
             renderPortfolio();
+
+            if (window.innerWidth < 768 && typeof btn.scrollIntoView === 'function') {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
         });
     });
 
@@ -620,17 +721,26 @@ function initCertificateVault() {
     if (!toggleBtn || !drawer) return;
 
     var isOpen = false;
+    var isId = getCurrentLanguage() === 'id';
+
+    function syncLabel() {
+        var label = toggleBtn.querySelector('.cert-btn-text');
+        if (!label) return;
+        if (isId) {
+            label.textContent = isOpen ? 'Tutup Daftar Sertifikat' : 'Lihat Prestasi & Sertifikat';
+        } else {
+            label.textContent = isOpen ? 'Hide Achievements & Certificates' : 'View Achievements & Certificates';
+        }
+    }
+
+    syncLabel();
 
     toggleBtn.addEventListener('click', function() {
         isOpen = !isOpen;
         drawer.classList.toggle('is-open', isOpen);
         toggleBtn.classList.toggle('is-expanded', isOpen);
         toggleBtn.setAttribute('aria-expanded', String(isOpen));
-
-        var label = toggleBtn.querySelector('.cert-btn-text');
-        if (label) {
-            label.textContent = isOpen ? 'Tutup Daftar Sertifikat' : 'Lihat Prestasi & Sertifikat';
-        }
+        syncLabel();
 
         if (isOpen) {
             setTimeout(function() {
@@ -640,12 +750,13 @@ function initCertificateVault() {
     });
 }
 
-/* ==================== 9. PORTFOLIO DETAIL MODAL ==================== */
+/* ==================== 9. PORTFOLIO DETAIL MODAL (TAP + SWIPE READY) ==================== */
 function initPortfolioModal() {
     var modal = document.getElementById('portfolioModal');
     var modalPanel = modal ? modal.querySelector('.project-modal-panel') : null;
+    var infoPane = modal ? modal.querySelector('.project-info-pane') : null;
     var closeBtn = document.getElementById('closePortfolioModal');
-    var triggers = document.querySelectorAll('.portfolio-trigger');
+    var workCards = document.querySelectorAll('.work-card');
     var titleEl = document.getElementById('popupTitle');
     var catEl = document.getElementById('popupCategory');
     var descEl = document.getElementById('popupDesc');
@@ -671,99 +782,129 @@ function initPortfolioModal() {
         });
     }
 
-    triggers.forEach(function(trigger) {
-        trigger.addEventListener('click', function(e) {
-            e.preventDefault();
-            var title = trigger.getAttribute('data-title') || 'Project Detail';
-            var cat = trigger.getAttribute('data-cat-label') || 'Featured Work';
-            var desc = trigger.getAttribute('data-desc') || '';
-            var rawImgs = trigger.getAttribute('data-img') || '';
-            var rawTech = trigger.getAttribute('data-tech') || '';
-            var fitMode = trigger.getAttribute('data-fit') || '';
-            var liveUrl = (trigger.getAttribute('data-url') || '').trim();
+    function openProjectFromTrigger(trigger) {
+        if (!trigger) return;
 
-            // Aktifkan bingkai landscape 16:9 khusus proyek bertanda data-fit="auto" / "16x9"
-            if (modalPanel) {
-                modalPanel.classList.toggle('is-landscape-16x9', fitMode === 'auto' || fitMode === '16x9');
+        var title = trigger.getAttribute('data-title') || 'Project Detail';
+        var cat = trigger.getAttribute('data-cat-label') || 'Featured Work';
+        var desc = trigger.getAttribute('data-desc') || '';
+        var rawImgs = trigger.getAttribute('data-img') || '';
+        var rawTech = trigger.getAttribute('data-tech') || '';
+        var fitMode = trigger.getAttribute('data-fit') || '';
+        var liveUrl = (trigger.getAttribute('data-url') || '').trim();
+
+        // Aktifkan bingkai landscape 16:9 khusus proyek bertanda data-fit="auto" / "16x9"
+        if (modalPanel) {
+            modalPanel.classList.toggle('is-landscape-16x9', fitMode === 'auto' || fitMode === '16x9');
+        }
+
+        // Tampilkan tombol Visit Live Website jika proyek memiliki link live
+        if (liveLinkBtn) {
+            if (liveUrl) {
+                liveLinkBtn.setAttribute('href', liveUrl);
+                liveLinkBtn.classList.remove('d-none');
+            } else {
+                liveLinkBtn.setAttribute('href', '#');
+                liveLinkBtn.classList.add('d-none');
             }
+        }
 
-            // Tampilkan tombol Visit Live Website jika proyek memiliki link live
-            if (liveLinkBtn) {
-                if (liveUrl) {
-                    liveLinkBtn.setAttribute('href', liveUrl);
-                    liveLinkBtn.classList.remove('d-none');
-                } else {
-                    liveLinkBtn.setAttribute('href', '#');
-                    liveLinkBtn.classList.add('d-none');
-                }
+        var mediaList = rawImgs
+            .split(',')
+            .map(function(s) { return s.trim(); })
+            .filter(Boolean);
+
+        projectSlideTotal = mediaList.length;
+
+        if (titleEl) titleEl.textContent = title;
+        if (catEl) catEl.textContent = cat;
+        if (descEl) descEl.textContent = desc;
+
+        var safeTitle = escapeAttr(title);
+        var slidesHtml = '';
+
+        mediaList.forEach(function(src, i) {
+            var activeClass = i === 0 ? ' active' : '';
+            var safeSrc = escapeAttr(src);
+            if (src.toLowerCase().endsWith('.mp4')) {
+                slidesHtml +=
+                    '<div class="project-slide' + activeClass + '">' +
+                    '<video controls muted loop playsinline>' +
+                    '<source src="' + safeSrc + '" type="video/mp4">' +
+                    '</video>' +
+                    '</div>';
+            } else {
+                slidesHtml +=
+                    '<div class="project-slide' + activeClass + '">' +
+                    '<img src="' + safeSrc + '" alt="' + safeTitle + '">' +
+                    '</div>';
             }
+        });
 
-            var mediaList = rawImgs
+        if (mediaList.length > 1) {
+            slidesHtml +=
+                '<button type="button" class="slide-btn prev" onclick="changeProjectSlide(-1)" aria-label="Previous slide">' +
+                '<i class="bx bx-chevron-left"></i>' +
+                '</button>' +
+                '<button type="button" class="slide-btn next" onclick="changeProjectSlide(1)" aria-label="Next slide">' +
+                '<i class="bx bx-chevron-right"></i>' +
+                '</button>';
+        }
+
+        slideshowContainer.innerHTML = slidesHtml;
+
+        if (techContainer) {
+            var techList = rawTech
                 .split(',')
                 .map(function(s) { return s.trim(); })
                 .filter(Boolean);
 
-            projectSlideTotal = mediaList.length;
+            if (techList.length) {
+                techContainer.innerHTML = techList.map(function(src) {
+                    return '<img src="' + escapeAttr(src) + '" alt="Software" class="tech-logo-modal" onerror="this.style.display=\'none\'">';
+                }).join('');
+            } else {
+                techContainer.innerHTML = '<span class="text-muted small">Custom Workflow</span>';
+            }
+        }
 
-            if (titleEl) titleEl.textContent = title;
-            if (catEl) catEl.textContent = cat;
-            if (descEl) descEl.textContent = desc;
+        projectSlideIdx = 0;
+        window.showProjectSlide(0);
 
-            var safeTitle = escapeAttr(title);
-            var slidesHtml = '';
+        modal.scrollTop = 0;
+        if (infoPane) infoPane.scrollTop = 0;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
 
-            mediaList.forEach(function(src, i) {
-                var activeClass = i === 0 ? ' active' : '';
-                var safeSrc = escapeAttr(src);
-                if (src.toLowerCase().endsWith('.mp4')) {
-                    slidesHtml +=
-                        '<div class="project-slide' + activeClass + '">' +
-                        '<video controls muted loop playsinline>' +
-                        '<source src="' + safeSrc + '" type="video/mp4">' +
-                        '</video>' +
-                        '</div>';
-                } else {
-                    slidesHtml +=
-                        '<div class="project-slide' + activeClass + '">' +
-                        '<img src="' + safeSrc + '" alt="' + safeTitle + '">' +
-                        '</div>';
+    // Seluruh kartu proyek bisa langsung diklik/tap (desktop, tablet, maupun HP)
+    workCards.forEach(function(card) {
+        var trigger = card.querySelector('.portfolio-trigger');
+        if (!trigger) return;
+
+        card.addEventListener('click', function(e) {
+            e.preventDefault();
+            openProjectFromTrigger(trigger);
+        });
+
+        var arrow = card.querySelector('.work-arrow');
+        if (arrow) {
+            arrow.setAttribute('tabindex', '0');
+            arrow.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProjectFromTrigger(trigger);
                 }
             });
-
-            if (mediaList.length > 1) {
-                slidesHtml +=
-                    '<button type="button" class="slide-btn prev" onclick="changeProjectSlide(-1)" aria-label="Previous slide">' +
-                    '<i class="bx bx-chevron-left"></i>' +
-                    '</button>' +
-                    '<button type="button" class="slide-btn next" onclick="changeProjectSlide(1)" aria-label="Next slide">' +
-                    '<i class="bx bx-chevron-right"></i>' +
-                    '</button>';
-            }
-
-            slideshowContainer.innerHTML = slidesHtml;
-
-            if (techContainer) {
-                var techList = rawTech
-                    .split(',')
-                    .map(function(s) { return s.trim(); })
-                    .filter(Boolean);
-
-                if (techList.length) {
-                    techContainer.innerHTML = techList.map(function(src) {
-                        return '<img src="' + escapeAttr(src) + '" alt="Software" class="tech-logo-modal" onerror="this.style.display=\'none\'">';
-                    }).join('');
-                } else {
-                    techContainer.innerHTML = '<span class="text-muted small">Custom Workflow</span>';
-                }
-            }
-
-            projectSlideIdx = 0;
-            window.showProjectSlide(0);
-
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        });
+        }
     });
+
+    // Dukungan geser jari kiri/kanan pada slideshow proyek di HP & Tablet
+    attachHorizontalSwipe(
+        slideshowContainer,
+        function() { window.changeProjectSlide(1); },
+        function() { window.changeProjectSlide(-1); }
+    );
 
     if (closeBtn) closeBtn.addEventListener('click', closeProjectModal);
     if (discussBtn) discussBtn.addEventListener('click', closeProjectModal);
@@ -791,6 +932,7 @@ function initCvPdfModals() {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             if (cvModal) {
+                cvModal.scrollTop = 0;
                 cvModal.classList.add('open');
                 document.body.style.overflow = 'hidden';
             }
@@ -813,9 +955,10 @@ function initCvPdfModals() {
     }
 }
 
-/* ==================== 11. LIGHTBOX CLOSE & KEYBOARD CONTROLS ==================== */
+/* ==================== 11. LIGHTBOX CLOSE, SWIPE & KEYBOARD CONTROLS ==================== */
 function initLightboxEvents() {
     var modal = document.getElementById('simpleImageModal');
+    var stage = modal ? modal.querySelector('.lightbox-stage') : null;
     var closeBtn = document.getElementById('closeSimpleModal');
 
     function closeLightbox() {
@@ -831,6 +974,13 @@ function initLightboxEvents() {
             if (e.target === modal) closeLightbox();
         });
     }
+
+    // Dukungan geser jari kiri/kanan pada lightbox sertifikat di HP & Tablet
+    attachHorizontalSwipe(
+        stage || modal,
+        function() { window.changeCertSlide(1); },
+        function() { window.changeCertSlide(-1); }
+    );
 
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
@@ -865,17 +1015,7 @@ function initLightboxEvents() {
 
 /* ==================== 12. LANGUAGE BUTTON STATE ==================== */
 function syncLanguageButtons() {
-    var cookies = document.cookie.split(';');
-    var lang = 'en';
-
-    for (var i = 0; i < cookies.length; i++) {
-        var c = cookies[i].trim();
-        if (c.indexOf('googtrans=') === 0) {
-            if (c.indexOf('/id') !== -1) lang = 'id';
-            break;
-        }
-    }
-
+    var lang = getCurrentLanguage();
     var enBtn = document.getElementById('btn-en');
     var idBtn = document.getElementById('btn-id');
     if (enBtn && idBtn) {
